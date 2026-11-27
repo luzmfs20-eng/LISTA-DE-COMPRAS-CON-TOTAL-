@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Lista de Compras</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #ffeaf2;
+            color: #4b3040;
+            min-height: 100vh;
+            padding: 15px;
+        }
+
+        .app {
+            max-width: 400px;
+            margin: 0 auto;
+            background: #fff8fb;
+            border-radius: 25px;
+            padding: 20px;
+            box-shadow: 0 8px 25px rgba(180, 90, 130, 0.15);
+        }
+
+        header {
+            text-align: center;
+            padding: 10px 0 20px;
+        }
+
+        .icono {
+            font-size: 45px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            color: #c44f82;
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: #936b80;
+            font-size: 14px;
+        }
+
+        .formulario {
+            background: #ffe3ed;
+            border-radius: 18px;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 7px;
+            color: #8e4265;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 2px solid #f4bfd4;
+            border-radius: 12px;
+            outline: none;
+            font-size: 16px;
+            background: white;
+            margin-bottom: 13px;
+        }
+
+        input:focus {
+            border-color: #d76b9b;
+        }
+
+        .campos {
+            display: flex;
+            gap: 10px;
+        }
+
+        .campo-precio {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .campo-cantidad {
+            width: 95px;
+        }
+
+        button {
+            border: none;
+            border-radius: 12px;
+            padding: 13px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        .btn-agregar {
+            width: 100%;
+            background: #d65f92;
+            color: white;
+        }
+
+        .btn-agregar:hover {
+            background: #bd477c;
+        }
+
+        h2 {
+            color: #c44f82;
+            font-size: 19px;
+            margin-bottom: 14px;
+        }
+
+        .lista {
+            margin-bottom: 20px;
+        }
+
+        .producto {
+            background: white;
+            border: 1px solid #f5c7da;
+            border-radius: 15px;
+            padding: 13px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .producto-info {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .producto-info h3 {
+            font-size: 16px;
+            color: #713d58;
+            overflow-wrap: anywhere;
+            margin-bottom: 5px;
+        }
+
+        .producto-info p {
+            font-size: 13px;
+            color: #98768a;
+            margin-bottom: 4px;
+        }
+
+        .producto-info .subtotal {
+            font-size: 14px;
+            font-weight: bold;
+            color: #c44f82;
+        }
+
+        .btn-eliminar {
+            background: #f3a9c5;
+            color: #7d284e;
+            padding: 10px 12px;
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+
+        .vacio {
+            text-align: center;
+            color: #b38a9f;
+            padding: 25px 10px;
+            background: white;
+            border-radius: 15px;
+            border: 1px dashed #e9b4cb;
+        }
+
+        .resumen {
+            background: #fbd3e3;
+            border-radius: 18px;
+            padding: 18px;
+            text-align: center;
+        }
+
+        .resumen p {
+            color: #8e4265;
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        .total {
+            color: #bd477c;
+            font-size: 30px;
+            font-weight: bold;
+            margin: 10px 0 18px;
+        }
+
+        .btn-vaciar {
+            width: 100%;
+            background: #bd477c;
+            color: white;
+        }
+
+        .btn-vaciar:hover {
+            background: #a83769;
+        }
+
+        footer {
+            text-align: center;
+            color: #b0849a;
+            font-size: 12px;
+            padding-top: 18px;
+        }
+
+        @media (max-width: 360px) {
+            .app {
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+
+            .campo-cantidad {
+                width: 82px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app">
+
+        <header>
+            <div class="icono">🛒</div>
+            <h1>Mi Lista de Compras</h1>
+            <p>Organiza tus compras fácilmente 💗</p>
+        </header>
+
+        <section class="formulario">
+
+            <label for="nombre">Nombre del producto</label>
+            <input
+                type="text"
+                id="nombre"
+                placeholder="Ej. Arroz"
+                maxlength="100"
+            >
+
+            <div class="campos">
+
+                <div class="campo-precio">
+                    <label for="precio">Precio (S/.)</label>
+                    <input
+                        type="number"
+                        id="precio"
+                        placeholder="0.00"
+                        min="0"
+                        step="0.01"
+                    >
+                </div>
+
+                <div class="campo-cantidad">
+                    <label for="cantidad">Cantidad</label>
+                    <input
+                        type="number"
+                        id="cantidad"
+                        value="1"
+                        min="1"
+                        step="1"
+                    >
+                </div>
+
+            </div>
+
+            <button class="btn-agregar" onclick="agregarProducto()">
+                ＋ Agregar producto
+            </button>
+
+        </section>
+
+        <section class="lista">
+            <h2>📝 Mis productos</h2>
+            <div id="listaProductos"></div>
+        </section>
+
+        <section class="resumen">
+            <p>Productos en mi lista</p>
+            <p id="contador">0 productos</p>
+
+            <p style="margin-top: 15px;">Total de compras</p>
+            <div class="total" id="total">S/. 0.00</div>
+
+            <button class="btn-vaciar" onclick="vaciarLista()">
+                🗑️ Vaciar lista
+            </button>
+        </section>
+
+        <footer>
+            Mi Lista de Compras 💕
+        </footer>
+
+    </div>
+
+    <script>
+        let productos = [];
+
+        // Recuperar productos guardados
+        try {
+            productos = JSON.parse(
+                localStorage.getItem("miListaCompras") || "[]"
+            );
+
+            if (!Array.isArray(productos)) {
+                productos = [];
+            }
+        } catch (error) {
+            productos = [];
+        }
+
+        function guardarLista() {
+            localStorage.setItem(
+                "miListaCompras",
+                JSON.stringify(productos)
+            );
+        }
+
+        function formatoMoneda(valor) {
+            return "S/. " + valor.toFixed(2);
+        }
+
+        function escaparHTML(texto) {
+            return String(texto).replace(/[&<>"']/g, function(caracter) {
+                return {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#39;"
+                }[caracter];
+            });
+        }
+
+        function agregarProducto() {
+            const nombre = document.getElementById("nombre").value.trim();
+            const precio = parseFloat(
+                document.getElementById("precio").value
+            );
+            const cantidad = Number(
+                document.getElementById("cantidad").value
+            );
+
+            if (nombre === "") {
+                alert("Por favor, escribe el nombre del producto.");
+                return;
+            }
+
+            if (!Number.isFinite(precio) || precio < 0) {
+                alert("Ingresa un precio válido.");
+                return;
+            }
+
+            if (!Number.isInteger(cantidad) || cantidad < 1) {
+                alert("Ingresa una cantidad válida.");
+                return;
+            }
+
+            productos.push({
+                nombre: nombre,
+                precio: precio,
+                cantidad: cantidad
+            });
+
+            guardarLista();
+            mostrarProductos();
+
+            document.getElementById("nombre").value = "";
+            document.getElementById("precio").value = "";
+            document.getElementById("cantidad").value = "1";
+
+            document.getElementById("nombre").focus();
+        }
+
+        function mostrarProductos() {
+            const contenedor = document.getElementById("listaProductos");
+            let totalGeneral = 0;
+            let cantidadGeneral = 0;
+
+            if (productos.length === 0) {
+                contenedor.innerHTML = `
+                    <div class="vacio">
+                        <p>🌸 Tu lista está vacía.</p>
+                        <p style="margin-top:8px;">
+                            Agrega tus productos aquí.
+                        </p>
+                    </div>
+                `;
+            } else {
+                contenedor.innerHTML = productos.map((producto, indice) => {
+                    const subtotal = producto.precio * producto.cantidad;
+                    totalGeneral += subtotal;
+                    cantidadGeneral += producto.cantidad;
+
+                    return `
+                        <div class="producto">
+                            <div class="producto-info">
+                                <h3>${escaparHTML(producto.nombre)}</h3>
+                                <p>
+                                    ${producto.cantidad} x
+                                    ${formatoMoneda(producto.precio)}
+                                </p>
+                                <div class="subtotal">
+                                    ${formatoMoneda(subtotal)}
+                                </div>
+                            </div>
+
+                            <button
+                                class="btn-eliminar"
+                                onclick="eliminarProducto(${indice})"
+                                aria-label="Eliminar producto"
+                                title="Eliminar producto"
+                            >
+                                ✖
+                            </button>
+                        </div>
+                    `;
+                }).join("");
+            }
+
+            document.getElementById("total").textContent =
+                formatoMoneda(totalGeneral);
+
+            document.getElementById("contador").textContent =
+                cantidadGeneral + (cantidadGeneral === 1
+                    ? " producto"
+                    : " productos");
+        }
+
+        function eliminarProducto(indice) {
+            productos.splice(indice, 1);
+            guardarLista();
+            mostrarProductos();
+        }
+
+        function vaciarLista() {
+            if (productos.length === 0) {
+                alert("Tu lista ya está vacía.");
+                return;
+            }
+
+            const confirmar = confirm(
+                "¿Deseas eliminar todos los productos?"
+            );
+
+            if (confirmar) {
+                productos = [];
+                guardarLista();
+                mostrarProductos();
+            }
+        }
+
+        // Permite agregar con la tecla Enter
+        document.getElementById("nombre").addEventListener(
+            "keydown", function(event) {
+                if (event.key === "Enter") {
+                    agregarProducto();
+                }
+            }
+        );
+
+        document.getElementById("precio").addEventListener(
+            "keydown", function(event) {
+                if (event.key === "Enter") {
+                    agregarProducto();
+                }
+            }
+        );
+
+        mostrarProductos();
+    </script>
+
+</body>
+</html>
+, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+</html>
